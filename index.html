@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+        <title>Neonowy Zegar</title>
+            <style>
+                    body {
+                                margin: 0;
+                                            background-color: black;
+                                                        display: flex;
+                                                                    justify-content: center;
+                                                                                align-items: center;
+                                                                                            min-height: 100vh;
+                                                                                                        overflow: hidden;
+                                                                                                                    font-family: sans-serif;
+                                                                                                                            }
+
+                                                                                                                                    #clock {
+                                                                                                                                                font-size: 4rem;
+                                                                                                                                                            color: cyan;
+                                                                                                                                                                        text-shadow: 0 0 10px cyan, 0 0 20px cyan, 0 0 40px cyan;
+                                                                                                                                                                                    cursor: pointer;
+                                                                                                                                                                                                user-select: none;
+                                                                                                                                                                                                        }
+                                                                                                                                                                                                            </style>
+                                                                                                                                                                                                            </head>
+                                                                                                                                                                                                            <body>
+                                                                                                                                                                                                                <div id="clock">00:00:00</div>
+                                                                                                                                                                                                                    <script>
+                                                                                                                                                                                                                            const clockElement = document.getElementById('clock');
+                                                                                                                                                                                                                                    const colors = ['cyan', 'magenta', 'lime', 'yellow', 'orange'];
+                                                                                                                                                                                                                                            let colorIndex = 0;
+
+                                                                                                                                                                                                                                                    function updateClock() {
+                                                                                                                                                                                                                                                                const now = new Date();
+                                                                                                                                                                                                                                                                            clockElement.textContent = now.toTimeString().split(' ')[0];
+                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                            clockElement.addEventListener('click', () => {
+                                                                                                                                                                                                                                                                                                        colorIndex = (colorIndex + 1) % colors.length;
+                                                                                                                                                                                                                                                                                                                    const chosenColor = colors[colorIndex];
+                                                                                                                                                                                                                                                                                                                                clockElement.style.color = chosenColor;
+                                                                                                                                                                                                                                                                                                                                            clockElement.style.textShadow = `0 0 10px ${chosenColor}, 0 0 20px ${chosenColor}, 0 0 40px ${chosenColor}`;
+                                                                                                                                                                                                                                                                                                                                                    });
+
+                                                                                                                                                                                                                                                                                                                                                            setInterval(updateClock, 1000);
+                                                                                                                                                                                                                                                                                                                                                                    updateClock();
+                                                                                                                                                                                                                                                                                                                                                                        </script>
+                                                                                                                                                                                                                                                                                                                                                                        </body>
+                                                                                                                                                                                                                                                                                                                                                                        </html>
+                                                                                                                                                                                                                                                                                                                                                                        
